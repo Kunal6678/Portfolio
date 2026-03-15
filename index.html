@@ -3,135 +3,1020 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kunal Tank | Chemical Engineering Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>Kunal Tank | Chemical Engineering</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Poppins',sans-serif;background:#0f172a;color:#e2e8f0}
-header{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 20px;background:linear-gradient(135deg,#1e3a8a,#0f172a)}
-header img{width:140px;height:140px;border-radius:50%;border:4px solid white;margin-bottom:20px}
-header h1{margin:0;font-size:42px}
-header p{opacity:.9;max-width:600px}
+  :root {
+    --bg: #060a12;
+    --surface: #0d1525;
+    --surface2: #111d33;
+    --accent: #00d4ff;
+    --accent2: #0066ff;
+    --accent3: #7c3aed;
+    --text: #e8f4f8;
+    --muted: #7a9bb5;
+    --border: rgba(0, 212, 255, 0.15);
+  }
 
-nav{display:flex;justify-content:center;gap:25px;background:#020617;padding:15px;position:sticky;top:0}
-nav a{color:#e2e8f0;text-decoration:none;font-weight:500}
-nav a:hover{color:#38bdf8}
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-section{max-width:1000px;margin:auto;padding:60px 20px}
+  html { scroll-behavior: smooth; }
 
-.card{background:#1e293b;padding:25px;border-radius:12px;margin:20px 0;box-shadow:0 10px 25px rgba(0,0,0,.4)}
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
 
-h2{color:#38bdf8}
+  /* ─── CANVAS BACKGROUND ─── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
 
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.skill{background:#020617;padding:12px;border-radius:8px;text-align:center}
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+  }
 
-.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.project{background:#020617;padding:20px;border-radius:10px}
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(6, 10, 18, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown 0.8s ease forwards;
+  }
 
-.buttons{margin-top:20px}
-.btn{display:inline-block;background:#38bdf8;color:#020617;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:5px}
+  @keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
 
-footer{text-align:center;padding:30px;background:#020617;margin-top:40px}
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
 
-@media(max-width:600px){header h1{font-size:32px}}
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ─── SECTIONS ─── */
+  section, header { position: relative; z-index: 2; }
+
+  /* ─── HERO ─── */
+  header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 80px;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s ease forwards;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .avatar-wrap {
+    position: relative;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s ease forwards;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-ring2 {
+    position: absolute;
+    inset: -24px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0, 212, 255, 0.2);
+    animation: spin 12s linear infinite reverse;
+  }
+
+  header img {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+    filter: grayscale(20%);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 8vw, 80px);
+    line-height: 1;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s ease forwards;
+  }
+
+  .hero-name span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 14px;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s ease forwards;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    margin: 24px auto 0;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s ease forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.85s ease forwards;
+  }
+
+  .btn-primary, .btn-outline {
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #060a12;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover::before { opacity: 0.15; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0, 212, 255, 0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    background: rgba(0, 212, 255, 0.05);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s ease forwards;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.3; }
+  }
+
+  .scroll-text {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  /* ─── SECTION WRAPPER ─── */
+  .section-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 100px 24px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .about-text { font-size: 16px; line-height: 1.9; color: var(--muted); }
+  .about-text strong { color: var(--text); }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .stat-card:hover::before { transform: scaleX(1); }
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(0, 212, 255, 0.3); }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; letter-spacing: 1px; }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(0,212,255,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .edu-card:hover::after { opacity: 1; }
+  .edu-card:hover { transform: translateY(-4px); border-color: rgba(0, 212, 255, 0.3); }
+
+  .edu-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,102,255,0.15));
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .edu-school { color: var(--accent); font-size: 14px; margin-bottom: 4px; }
+  .edu-year { color: var(--muted); font-size: 13px; }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .skill-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text);
+    text-align: center;
+    transition: all 0.35s cubic-bezier(.25,.8,.25,1);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(0,102,255,0.1));
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .skill-pill:hover::before { opacity: 1; }
+  .skill-pill:hover {
+    border-color: rgba(0, 212, 255, 0.4);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.15);
+    color: var(--accent);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(0,212,255,0.12), transparent 70%);
+    transition: all 0.5s;
+  }
+
+  .project-card:hover::before {
+    top: -20px; right: -20px;
+    width: 180px; height: 180px;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 212, 255, 0.35);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.1);
+  }
+
+  .project-tag {
+    display: inline-block;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .project-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    transition: gap 0.3s;
+  }
+
+  .project-card:hover .project-arrow { gap: 10px; }
+
+  /* ─── EXPERIENCE ─── */
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    transition: all 0.4s;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+
+  .exp-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,102,255,0.15));
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .exp-org { color: var(--accent3); font-size: 14px; margin-bottom: 8px; }
+  .exp-desc { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* ─── CONTACT ─── */
+  .contact-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-wrap::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(0,212,255,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-wrap h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .contact-wrap p { color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+
+  .contact-item:hover { color: var(--accent); }
+
+  .contact-item .icon {
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: all 0.3s;
+    background: var(--surface2);
+  }
+
+  .social-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,212,255,0.15);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 32px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 700px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-wrap { padding: 36px 20px; }
+    .edu-card, .exp-card { flex-direction: column; }
+  }
 </style>
 </head>
 <body>
 
-<header>
-<img src="https://via.placeholder.com/140" alt="Profile Photo">
-<h1>Kunal Tank</h1>
-<p>B.Tech Chemical Engineering Student at Pandit Deendayal Energy University (PDEU). Passionate about process engineering, sustainable technologies and industrial chemical processes.</p>
-<div class="buttons">
-<a class="btn" href="#contact">Contact Me</a>
-<a class="btn" href="Kunal_Tank_Chemical_Industry_Resume.pdf">Download Resume</a>
-</div>
-</header>
+<canvas id="bg-canvas"></canvas>
 
+<!-- NAV -->
 <nav>
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#experience">Experience</a>
-<a href="#contact">Contact</a>
+  <div class="nav-logo">KT</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
 
+<!-- HERO -->
+<header>
+  <div class="hero-badge"><span class="dot"></span>Open to Opportunities</div>
+  <div class="avatar-wrap">
+    <div class="avatar-ring2"></div>
+    <div class="avatar-ring"></div>
+    <img src="https://via.placeholder.com/140/111d33/00d4ff?text=KT" alt="Kunal Tank">
+  </div>
+  <h1 class="hero-name">Kunal <span>Tank</span></h1>
+  <p class="hero-title">B.Tech Chemical Engineering · PDEU</p>
+  <p class="hero-desc">Passionate about process engineering, sustainable technologies, and industrial chemical processes. Building solutions at the intersection of science and engineering.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Get In Touch</a>
+    <a href="Kunal_Tank_Chemical_Industry_Resume.pdf" class="btn-outline">Download Resume ↓</a>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
 <section id="about">
-<div class="card">
-<h2>About Me</h2>
-<p>I am a third‑year chemical engineering student focused on applying core chemical engineering principles to real industrial problems. My interests include process design, heat and mass transfer systems, reaction engineering and sustainable materials.</p>
-</div>
+  <div class="section-wrap">
+    <div class="section-label reveal">About</div>
+    <h2 class="section-title reveal">Driven by curiosity,<br>powered by chemistry.</h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I am a <strong>third-year Chemical Engineering student</strong> at Pandit Deendayal Energy University, focused on applying core principles to real industrial problems.</p>
+        <br>
+        <p>My interests span <strong>process design</strong>, heat and mass transfer systems, <strong>reaction engineering</strong>, and sustainable materials — always asking how things can be made safer, cleaner, and more efficient.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3rd</div>
+          <div class="stat-label">Year Student</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9+</div>
+          <div class="stat-label">Technical Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2027</div>
+          <div class="stat-label">Graduation</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
-<div class="card">
-<h2>Education</h2>
-<p><strong>B.Tech Chemical Engineering</strong></p>
-<p>Pandit Deendayal Energy University (PDEU)</p>
-<p>Expected Graduation: 2027</p>
-</div>
+  <div class="section-wrap">
+    <div class="section-label reveal">Education</div>
+    <h2 class="section-title reveal">Academic Background</h2>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">B.Tech Chemical Engineering</div>
+        <div class="edu-school">Pandit Deendayal Energy University (PDEU)</div>
+        <div class="edu-year">Expected Graduation: 2027 · Gujarat, India</div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<div class="divider"></div>
+
+<!-- SKILLS -->
 <section id="skills">
-<h2>Technical Skills</h2>
-<div class="skills">
-<div class="skill">Material & Energy Balance</div>
-<div class="skill">Fluid Mechanics</div>
-<div class="skill">Heat Transfer</div>
-<div class="skill">Mass Transfer</div>
-<div class="skill">Reaction Engineering</div>
-<div class="skill">Process Calculations</div>
-<div class="skill">Aspen / DWSIM</div>
-<div class="skill">MATLAB</div>
-<div class="skill">MS Excel</div>
-</div>
+  <div class="section-wrap">
+    <div class="section-label reveal">Skills</div>
+    <h2 class="section-title reveal">Technical Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-pill reveal">Material & Energy Balance</div>
+      <div class="skill-pill reveal">Fluid Mechanics</div>
+      <div class="skill-pill reveal">Heat Transfer</div>
+      <div class="skill-pill reveal">Mass Transfer</div>
+      <div class="skill-pill reveal">Reaction Engineering</div>
+      <div class="skill-pill reveal">Process Calculations</div>
+      <div class="skill-pill reveal">Aspen / DWSIM</div>
+      <div class="skill-pill reveal">MATLAB</div>
+      <div class="skill-pill reveal">MS Excel</div>
+    </div>
+  </div>
 </section>
 
+<div class="divider"></div>
+
+<!-- PROJECTS -->
 <section id="projects">
-<h2>Projects</h2>
-<div class="projects">
-<div class="project">
-<h3>Heat Exchanger Analysis</h3>
-<p>Studied heat exchanger performance under different flow rates and evaluated heat transfer efficiency.</p>
-</div>
-<div class="project">
-<h3>Reaction Kinetics Study</h3>
-<p>Analyzed batch reactor data to determine reaction rate constants and kinetics behaviour.</p>
-</div>
-<div class="project">
-<h3>Absorption Process Experiment</h3>
-<p>Calculated mass transfer coefficients and studied gas‑liquid absorption operations.</p>
-</div>
-</div>
+  <div class="section-wrap">
+    <div class="section-label reveal">Projects</div>
+    <h2 class="section-title reveal">Engineering Work</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-tag">Thermodynamics</div>
+        <div class="project-title">Heat Exchanger Analysis</div>
+        <p class="project-desc">Studied heat exchanger performance under different flow rates and evaluated heat transfer efficiency across various operating conditions.</p>
+        <div class="project-arrow">View Details →</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-tag">Kinetics</div>
+        <div class="project-title">Reaction Kinetics Study</div>
+        <p class="project-desc">Analyzed batch reactor data to determine reaction rate constants and mapped kinetics behaviour across temperature ranges.</p>
+        <div class="project-arrow">View Details →</div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-tag">Mass Transfer</div>
+        <div class="project-title">Absorption Process</div>
+        <p class="project-desc">Calculated mass transfer coefficients and studied gas-liquid absorption operations with real experimental data analysis.</p>
+        <div class="project-arrow">View Details →</div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
 <section id="experience">
-<div class="card">
-<h2>Experience</h2>
-<p><strong>Social Internship – Robin Hood Army</strong></p>
-<p>Worked in a volunteer network redistributing surplus food to underserved communities and supporting hunger relief initiatives.</p>
-</div>
+  <div class="section-wrap">
+    <div class="section-label reveal">Experience</div>
+    <h2 class="section-title reveal">Beyond the Classroom</h2>
+    <div class="exp-card reveal">
+      <div class="exp-icon">🤝</div>
+      <div>
+        <div class="exp-role">Social Internship</div>
+        <div class="exp-org">Robin Hood Army</div>
+        <p class="exp-desc">Worked in a volunteer network redistributing surplus food to underserved communities, supporting hunger relief initiatives and grassroots community building across Gujarat.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
-<div class="card">
-<h2>Contact</h2>
-<p>Email: 23bch008@spt.pdpu.ac.in</p>
-<p>Phone: +91 9316327639</p>
-<p>Location: Gujarat, India</p>
+<div class="divider"></div>
 
-<div class="buttons">
-<a class="btn" href="https://linkedin.com">LinkedIn</a>
-<a class="btn" href="https://github.com">GitHub</a>
-</div>
-</div>
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-wrap reveal">
+      <h2>Let's Connect</h2>
+      <p>Open to internships, research collaborations, and new opportunities.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="icon">✉️</span>
+          23bch008@spt.pdpu.ac.in
+        </div>
+        <div class="contact-item">
+          <span class="icon">📱</span>
+          +91 9316327639
+        </div>
+        <div class="contact-item">
+          <span class="icon">📍</span>
+          Gujarat, India
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://linkedin.com" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com" class="social-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
-<p>© 2026 Kunal Tank | Chemical Engineering Portfolio</p>
+  <p>© 2026 Kunal Tank · Chemical Engineering · PDEU</p>
 </footer>
 
+<script>
+// ─── ANIMATED PARTICLE CANVAS ───
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const particles = [];
+const count = 60;
+
+for (let i = 0; i < count; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    r: Math.random() * 1.5 + 0.5,
+    a: Math.random() * 0.4 + 0.1
+  });
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 212, 255, ${p.a})`;
+    ctx.fill();
+  });
+
+  // Draw connections
+  particles.forEach((a, i) => {
+    particles.slice(i + 1).forEach(b => {
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - dist / 100)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    });
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+
+drawParticles();
+
+// ─── SCROLL REVEAL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 80 * i);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+// ─── MOUSE GLOW on EDU CARD ───
+document.querySelectorAll('.edu-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+    const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+    card.style.setProperty('--mx', x + '%');
+    card.style.setProperty('--my', y + '%');
+  });
+});
+
+// ─── STAGGER skill pills ───
+document.querySelectorAll('.skill-pill').forEach((el, i) => {
+  el.style.transitionDelay = (i * 40) + 'ms';
+});
+</script>
 </body>
 </html>
